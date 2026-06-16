@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS syslog_logs (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  recv_time DATETIME NOT NULL,
+  source VARCHAR(64) NOT NULL,
+  data_len INT NOT NULL,
+  pri INT NOT NULL,
+  facility VARCHAR(32) NOT NULL,
+  severity VARCHAR(32) NOT NULL,
+  event_time VARCHAR(64) NOT NULL,
+  host_name VARCHAR(255) NOT NULL,
+  app_name VARCHAR(255) NOT NULL,
+  msg TEXT NOT NULL,
+  raw_msg TEXT NOT NULL,
+  hex_text TEXT NULL,
+  line_text TEXT NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_recv_time (recv_time),
+  KEY idx_source (source),
+  KEY idx_severity (severity),
+  KEY idx_facility (facility),
+  KEY idx_host_name (host_name),
+  KEY idx_app_name (app_name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
