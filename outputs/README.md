@@ -46,12 +46,3 @@ recv="2026-06-02 10:30:12.123" source="192.168.1.10:514" pri=13 facility="user" 
 ```
 
 If the receiver cannot keep up, new packets are dropped after the queue reaches `MAX_QUEUE_ITEMS`; the dropped count is shown in the UI.
-
-
-CREATE TABLE IF NOT EXISTS syslog_logs (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  log_time DATETIME NOT NULL,
-  message TEXT NOT NULL,
-  PRIMARY KEY (id),
-  KEY idx_log_time (log_time)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
