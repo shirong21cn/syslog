@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{5DC41E89-96CC-4177-8414-71B47A3D1B2D}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="SyslogReceiver.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="LogAnalyzer\LogAnalyzer.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="SyslogReceiver">
+        <MSBuild Projects="SyslogReceiver.dproj"/>
+    </Target>
+    <Target Name="SyslogReceiver:Clean">
+        <MSBuild Projects="SyslogReceiver.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="SyslogReceiver:Make">
+        <MSBuild Projects="SyslogReceiver.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="LogAnalyzer">
+        <MSBuild Projects="LogAnalyzer\LogAnalyzer.dproj"/>
+    </Target>
+    <Target Name="LogAnalyzer:Clean">
+        <MSBuild Projects="LogAnalyzer\LogAnalyzer.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="LogAnalyzer:Make">
+        <MSBuild Projects="LogAnalyzer\LogAnalyzer.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="SyslogReceiver;LogAnalyzer"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="SyslogReceiver:Clean;LogAnalyzer:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="SyslogReceiver:Make;LogAnalyzer:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
