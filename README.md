@@ -114,3 +114,6 @@
 
 - 仓库中包含 Delphi XE3 工程文件和源码
 - `.exe`、`.dcu`、`.identcache`、`.local`、运行日志等编译产物已经通过 `.gitignore` 排除
+
+
+编译好的文件在bin目录中
