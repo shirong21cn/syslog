@@ -17,3 +17,13 @@ __history/
 outputs/ProjectGroup1.groupproj.local
 outputs/SyslogReceiver.dproj.local
 outputs/LogAnalyzer/LogAnalyzer.dproj.local
+
+!bin/
+!bin/README.md
+!bin/SyslogReceiver/
+!bin/SyslogReceiver/SyslogReceiver.exe
+!bin/SyslogReceiver/SyslogReceiver.ini
+!bin/SyslogReceiver/mysql_schema.sql
+!bin/LogAnalyzer/
+!bin/LogAnalyzer/LogAnalyzer.exe
+!bin/LogAnalyzer/LogAnalyzer.ini
